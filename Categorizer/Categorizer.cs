@@ -1,3 +1,3 @@
-﻿namespace Categorizer {
+namespace Categorizer {
 	public class Categorizer {}
 }
