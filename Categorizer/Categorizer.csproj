@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup>
+		<!-- Targeting .NET Framework 4.8.1 for Unity compatibility. -->
+		<TargetFramework>net481</TargetFramework>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="KSPBuildTools" Version="1.1.1" />
+	</ItemGroup>
+	
+</Project>
