@@ -1,6 +1,6 @@
 bin/
 obj/
-GameData/
 
 *.user
 *.sublime-workspace
+*.dll
