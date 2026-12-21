@@ -1,4 +1,5 @@
 using RUI.Icons.Selectable;
+using KSP.UI.Screens;
 using UnityEngine;
 
 
@@ -7,9 +8,12 @@ namespace Categorizer {
 	[KSPAddon(KSPAddon.Startup.EditorAny, false)]
 	public class Categorizer : MonoBehaviour {
 		public static readonly string IconUrl = "Categorizer/icon";
-		public static readonly string IconName = "categorizer-icon";
+		public static readonly string IconId = "categorizer-icon";
 		
-		private Icon icon = null;
+		public static readonly string FilterId = "categorizer";
+		public static readonly string FilterName = "Categorizer";
+		
+		public Icon Icon {get; private set;} = null;
 		
 		
 		private void Awake() {
@@ -39,14 +43,16 @@ namespace Categorizer {
 			Texture2D tex = GameDatabase.Instance.GetTexture(IconUrl, false);
 			
 			if (tex != null) {
-				icon = new Icon(IconName, null, tex, true);
+				Icon = new Icon(IconId, null, tex, true);
 			} else {
 				Log("Category icon is null.", LogType.Warning);
 			}
 		}
 		
 		private void ToolbarReady() {
-			Log("Toolbar ready.");
+			Color color = PartCategorizer.Instance.colorCategory;
+			PartCategorizer.AddCustomFilter(FilterId, FilterName, Icon, color);
+			Log($"Added filter `{FilterId}`.");
 		}
 	}
 	
