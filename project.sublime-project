@@ -3,5 +3,25 @@
 		{
 			"path": "."
 		}
+	],
+	
+	"build_systems": [
+		{
+			"name": "Dotnet",
+			"file_patterns": ["*.csproj"],
+			"shell_cmd": "dotnet build $file",
+			
+			"variants": [
+				{
+					"name": "Debug",
+					"shell_cmd": "dotnet build $file -c Debug"
+				},
+				
+				{
+					"name": "Release",
+					"shell_cmd": "dotnet build $file -c Release"
+				}
+			]
+		}
 	]
 }
