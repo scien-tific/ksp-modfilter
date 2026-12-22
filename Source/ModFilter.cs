@@ -7,15 +7,15 @@ using UnityEngine;
 using Category = KSP.UI.Screens.PartCategorizer.Category;
 
 
-namespace Categorizer {
+namespace ModFilter {
 	
 	[KSPAddon(KSPAddon.Startup.EditorAny, false)]
-	public class Categorizer : MonoBehaviour {
-		public static readonly string IconUrl = "Categorizer/icon";
-		public static readonly string IconId  = "categorizer-icon";
+	public class ModFilter : MonoBehaviour {
+		public static readonly string IconUrl = "ModFilter/icon";
+		public static readonly string IconId  = "modfilter-icon";
 		
-		public static readonly string FilterId    = "categorizer";
-		public static readonly string FilterName  = "Categorizer";
+		public static readonly string FilterId    = "modfilter";
+		public static readonly string FilterName  = "ModFilter";
 		public static readonly Color  FilterColor = new Color(0.25f, 1f, 0.75f);
 		
 		private Icon icon = null;
@@ -54,7 +54,7 @@ namespace Categorizer {
 		
 		
 		internal static void Log(string msg, LogType kind = LogType.Log) {
-			Debug.unityLogger.Log(kind, $"[Categorizer] {msg}");
+			Debug.unityLogger.Log(kind, $"[ModFilter] {msg}");
 		}
 		
 		
@@ -64,7 +64,7 @@ namespace Categorizer {
 			if (tex != null) {
 				icon = new Icon(IconId, null, tex, true);
 			} else {
-				Log("Category icon is null.", LogType.Warning);
+				Log("Filter icon is null.", LogType.Warning);
 			}
 		}
 		
