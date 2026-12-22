@@ -15,3 +15,7 @@ This mod uses [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) t
 ```
 
 Replace `ROOT_PATH` with the full path to the KSP installation to link to and you're all set. Now just call `dotnet build`, or to build with the release configuration, `dotnet build -c Release`. KSPBuildTools will put the built DLL into the `GameData/ModFilter` folder, which already contains everything else the mod needs, so just copy the entire thing into your KSP installation and it should all work.
+
+## License
+
+This project is licensed under MIT-0. See [`LICENSE.txt`](LICENSE.txt).
