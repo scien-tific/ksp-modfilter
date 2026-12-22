@@ -8,9 +8,9 @@ This mod uses [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) t
 
 ```xml
 <Project>
-	<PropertyGroup>
-		<KSPBT_GameRoot>ROOT_PATH</KSPBT_GameRoot>
-	</PropertyGroup>
+  <PropertyGroup>
+    <KSPBT_GameRoot>ROOT_PATH</KSPBT_GameRoot>
+  </PropertyGroup>
 </Project>
 ```
 
