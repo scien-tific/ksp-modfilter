@@ -1,6 +1,6 @@
 # ModFilter
 
-A very basic KSP mod that adds a filter to the editor toolbar to group parts based on the mod they originate from. The mod name for a part is determined by which `GameData` directory the part config originates from. For example, all the stock parts are under the "Squad" filter, since their configs are in `GameData/Squad`.
+A tiny KSP mod that adds a filter to the editor toolbar to group parts based on the mod they originate from. A part's mod is determined by which `GameData` directory the part config originates from. For example, all the stock parts are under the "Squad" filter, since their configs are in `GameData/Squad`.
 
 ## Building (so I don't forget)
 
@@ -18,4 +18,4 @@ Replace `ROOT_PATH` with the full path to the KSP installation to link to and yo
 
 ## License
 
-This project is licensed under MIT-0. See [`LICENSE.txt`](LICENSE.txt).
+This project is licensed under MIT-0. See [LICENSE.txt](LICENSE.txt).
