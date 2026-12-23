@@ -2,7 +2,7 @@
 
 I went a little silly with modding the game, and now I have hundreds of parts to keep track of. Mods like [VABOrganizer](https://github.com/KSPModStewards/VABOrganizer) certainly help, but I wanted an easy and automated way to tell which mod is responsible for which part, which makes it easier to reason about which mods I'm actually using. ModFilter is a tiny KSP mod that aims to do just that. It adds a filter to the editor toolbar to group parts based on the mod they originate from. A part's mod is determined by the `GameData` directory the part config originates from. For example, all the stock parts are under the "Squad" filter, since their configs are in `GameData/Squad`.
 
-## Building (so I don't forget)
+## Building
 
 This mod uses [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) to link to the game DLLs. This means you need to configure it with a path to the game installation to link to. There are [many ways](https://kspbuildtools.readthedocs.io/en/stable/msbuild/ksp-install.html) to do that, but the best would probably be to set the `KSPBT_GameRoot` MSBuild property in a `.user` file. Simply create a new file called `ModFilter.csproj.user` and place it in the `Source` directory. The contents of the file should look like this:
 
@@ -28,7 +28,7 @@ MODFILTER_CONFIG {
 }
 ```
 
-You can also add custom icons for your favorite mods with `MODFILTER_ICON` nodes. Each of them contains a mod name to apply the icon to and the URL of the new icon to apply. The `MODFILTER_ICON` node looks like this:
+You can also add custom icons for your favorite mods with `MODFILTER_ICON` nodes. Each of them contains a mod name to apply the icon to and the URL of the new icon to apply. A `MODFILTER_ICON` node looks like this:
 
 ```
 MODFILTER_ICON {
