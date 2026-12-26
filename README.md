@@ -1,10 +1,16 @@
 # ModFilter
 
-I went a little silly with modding the game, and now I have hundreds of parts to keep track of. Mods like [VABOrganizer](https://github.com/KSPModStewards/VABOrganizer) certainly help, but I wanted an easy and automated way to tell which mod is responsible for which part, which makes it easier to reason about which mods I'm actually using. ModFilter is a tiny KSP mod that aims to do just that. It adds a filter to the editor toolbar to group parts based on the mod they originate from. A part's mod is determined by the `GameData` directory the part config originates from. For example, all the stock parts are under the "Squad" filter, since their configs are in `GameData/Squad`.
+I went a little silly with KSP modding, and now I have hundreds of parts to keep track of. Things like [VABOrganizer](https://github.com/KSPModStewards/VABOrganizer) certainly help, but I wanted an easy and automated way to tell which mod is responsible for which part, which makes it easier to reason about which mods I'm actually using. ModFilter is a tiny addon that aims to do just that. In a nutshell, it does the following:
+
+- Adds a filter to the craft editor's advanced toolbar to group parts based on the mod that added them.
+- Lists a part's mod in the manufacturer section of the part's tooltip.
+- Allows for customization of the filter icons per mod.
+
+A part's mod is determined by the `GameData` directory the part config originates from. For example, all the stock parts are under the "Squad" filter, since their configs are in `GameData/Squad`.
 
 ## Building
 
-This mod uses [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) to link to the game DLLs. This means you need to configure it with a path to the game installation to link to. There are [many ways](https://kspbuildtools.readthedocs.io/en/stable/msbuild/ksp-install.html) to do that, but the best would probably be to set the `KSPBT_GameRoot` MSBuild property in a `.user` file. Simply create a new file called `ModFilter.csproj.user` and place it in the `Source` directory. The contents of the file should look like this:
+This mod depends on [Harmony](https://github.com/KSPModdingLibs/HarmonyKSP), so make sure it's installed before attempting to build. You also need to configure [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) with a path to the game installation to link to the game DLLs. There are [many ways](https://kspbuildtools.readthedocs.io/en/stable/msbuild/ksp-install.html) to do that, but the best would probably be to provide the `KSPBT_GameRoot` MSBuild property either from the command line or from a `.user` file. From the command line it's as simple as passing `-p:KSPBT_GameRoot=ROOT_PATH` to `dotnet build`. To set the property from a `.user` file, create a new file called `ModFilter.csproj.user` and place it in the `Source` directory. The contents of the file should look like this:
 
 ```xml
 <Project>
@@ -14,7 +20,7 @@ This mod uses [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) t
 </Project>
 ```
 
-Replace `ROOT_PATH` with the full path to the KSP installation to link to and you're all set. Now just call `dotnet build`, or to build with the release configuration, `dotnet build -c Release`. KSPBuildTools will put the built DLL into the `GameData/ModFilter` folder, which already contains everything else the mod needs, so just copy the entire thing into your KSP installation and it should all work.
+Replace `ROOT_PATH` with the full path to the KSP installation to link to and you're all set. Now just call `dotnet build -c Release`, or to build with the debug configuration, `dotnet build -c Debug`. KSPBuildTools will put the built DLL into the `GameData/ModFilter` folder, which already contains everything else the mod needs, so just copy the entire thing into your KSP installation and it should all work.
 
 ## Configuring
 

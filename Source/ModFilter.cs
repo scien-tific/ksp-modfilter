@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using RUI.Icons.Selectable;
+using KSP.UI;
 using KSP.UI.Screens;
+using KSP.UI.Screens.Editor;
 using UnityEngine;
 
 using Category = KSP.UI.Screens.PartCategorizer.Category;
@@ -69,6 +71,15 @@ namespace ModFilter {
 			}
 		}
 		
+		
+		public static string GetModName(AvailablePart part) {
+			if (String.IsNullOrEmpty(part.partUrl)) return null;
+			
+			char[] sep = {'/'};
+			string modName = part.partUrl.Split(sep, 2)[0];
+			
+			return String.IsNullOrEmpty(modName) ? null : modName;
+		}
 		
 		internal static void Log(string msg, LogType kind = LogType.Log) {
 			Debug.unityLogger.Log(kind, $"[ModFilter] {msg}");
@@ -184,14 +195,6 @@ namespace ModFilter {
 			
 			subFilters.Add(modName, subFilter);
 			Log($"Added subfilter '{modName}'.");
-		}
-		
-		
-		private static string GetModName(AvailablePart part) {
-			if (String.IsNullOrEmpty(part.partUrl)) return null;
-			
-			char[] sep = {'/'};
-			return part.partUrl.Split(sep, 2)[0];
 		}
 	}
 	
