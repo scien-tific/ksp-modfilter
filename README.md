@@ -1,10 +1,10 @@
 # ModFilter
 
-I went a little silly with KSP modding, and now I have hundreds of parts to keep track of. Things like [VABOrganizer](https://github.com/KSPModStewards/VABOrganizer) certainly help, but I wanted an easy and automated way to tell which mod is responsible for which part, which makes it easier to reason about which mods I'm actually using. ModFilter is a tiny addon that aims to do just that. In a nutshell, it does the following:
+I went a little silly with KSP modding, and now I have hundreds of parts to keep track of. Things like [VABOrganizer](https://github.com/KSPModStewards/VABOrganizer) certainly help, but I wanted a simple and automated way to tell which mod is responsible for which part, which makes it easier to reason about which mods I'm actually using. ModFilter is a tiny addon that aims to do just that. In a nutshell, it:
 
 - Adds a filter to the craft editor's advanced toolbar to group parts based on the mod that added them.
 - Lists a part's mod in the manufacturer section of the part's tooltip.
-- Allows for customization of the filter icons per mod.
+- Allows for light customization with `.cfg` files.
 
 A part's mod is determined by the `GameData` directory the part config originates from. For example, all the stock parts are under the "Squad" filter, since their configs are in `GameData/Squad`.
 
@@ -24,7 +24,7 @@ Replace `ROOT_PATH` with the full path to the KSP installation to link to and yo
 
 ## Configuring
 
-The mod can be configured with `.cfg` files. You can change the filter's icon, color and display name with the `MODFILTER_CONFIG` node. Note that the mod only applies the first one of these it finds, so don't create new nodes of this type. Instead, either edit [modfilter.cfg](GameData/ModFilter/modfilter.cfg) directly or use a [ModuleManager](https://github.com/sarbian/ModuleManager) patch. The `MODFILTER_CONFIG` node looks like this:
+The mod can be configured with `.cfg` files. You can change the filter's icon, color and display name in the `MODFILTER_CONFIG` node. Note that the mod only looks for this node in [modfilter.cfg](GameData/ModFilter/modfilter.cfg), so creating new nodes of this type has no effect. Instead, either edit the file directly or preferably use a [ModuleManager](https://github.com/sarbian/ModuleManager) patch. The `MODFILTER_CONFIG` node looks like this:
 
 ```
 MODFILTER_CONFIG {
@@ -34,7 +34,7 @@ MODFILTER_CONFIG {
 }
 ```
 
-You can also add custom icons for your favorite mods with `MODFILTER_ICON` nodes. Each of them contains a mod name to apply the icon to and the URL of the new icon to apply. A `MODFILTER_ICON` node looks like this:
+You can also add custom icons for your favorite mods with `MODFILTER_ICON` nodes. Each of them contains a mod name to apply the icon to and the URL of the new icon to apply. Unlike the main config node, these nodes can be added from anywhere. A `MODFILTER_ICON` node looks like this:
 
 ```
 MODFILTER_ICON {

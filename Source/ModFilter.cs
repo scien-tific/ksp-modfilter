@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
-using RUI.Icons.Selectable;
-using KSP.UI;
+using System.Linq;
 using KSP.UI.Screens;
-using KSP.UI.Screens.Editor;
+using RUI.Icons.Selectable;
 using UnityEngine;
 
 using Category = KSP.UI.Screens.PartCategorizer.Category;
@@ -14,6 +13,7 @@ namespace ModFilter {
 	
 	[KSPAddon(KSPAddon.Startup.EditorAny, false)]
 	public class ModFilter : MonoBehaviour {
+		public static readonly string ConfigUrl      = "ModFilter/modfilter";
 		public static readonly string ConfigType     = "MODFILTER_CONFIG";
 		public static readonly string ConfigIconType = "MODFILTER_ICON";
 		
@@ -87,28 +87,24 @@ namespace ModFilter {
 		
 		
 		private void ApplyConfig() {
-			UrlConfig[] configs = GameDatabase.Instance.GetConfigs(ConfigType);
+			ConfigNode node = GameDatabase.Instance.GetConfigNode($"{ConfigUrl}/{ConfigType}");
 			
-			if (configs.Length == 0) {
-				Log($"'{ConfigType}' config node not found.", LogType.Warning);
+			if (node == null) {
+				Log($"'{ConfigType}' config node not found in {ConfigUrl}.", LogType.Warning);
 				return;
 			}
 			
-			// Only the first config node of the correct type is used, because apparently GetMergedConfigNodes doesn't work the way I thought it would.
-			UrlConfig config = configs[0];
-			ConfigNode node = config.config;
-			
 			configured = true;
-			Log($"Applying config from {config.url}.");
+			Log($"Applying config from {ConfigUrl}.");
 			
 			if (!node.TryGetValue(ConfigFilterKey, ref filterName)) {
 				configured = false;
-				Log($"'{ConfigFilterKey}' not specified in config.", LogType.Warning);
+				Log($"'{ConfigFilterKey}' not specified.", LogType.Warning);
 			}
 			
 			if (!node.TryGetValue(ConfigColorKey, ref filterColor)) {
 				configured = false;
-				Log($"'{ConfigColorKey}' not specified in config.", LogType.Warning);
+				Log($"'{ConfigColorKey}' not specified.", LogType.Warning);
 			}
 			
 			string iconUrl = null;
@@ -119,11 +115,11 @@ namespace ModFilter {
 					defaultIcon = new Icon(IconId, null, iconTex, true);
 				} else {
 					configured = false;
-					Log($"Failed to load icon texture from '{iconUrl}'.", LogType.Warning);
+					Log($"Failed to load icon texture from {iconUrl}.", LogType.Warning);
 				}
 			} else {
 				configured = false;
-				Log($"'{ConfigIconKey}' not specified in config.", LogType.Warning);
+				Log($"'{ConfigIconKey}' not specified.", LogType.Warning);
 			}
 		}
 		
@@ -139,7 +135,7 @@ namespace ModFilter {
 			ConfigNode node = config.config;
 			bool success = true;
 			
-			Log($"Applying custom icon from '{config.url}'.");
+			Log($"Applying custom icon from {config.url}.");
 			
 			string modName = null;
 			if (!node.TryGetValue(ConfigModKey, ref modName)) {
@@ -156,7 +152,7 @@ namespace ModFilter {
 			Texture2D iconTex = GameDatabase.Instance.GetTexture(iconUrl, false);
 			
 			if (iconTex == null) {
-				Log($"Failed to load custom icon texture from '{iconUrl}'.", LogType.Warning);
+				Log($"Failed to load custom icon texture from {iconUrl}.", LogType.Warning);
 				success = false;
 			}
 			
