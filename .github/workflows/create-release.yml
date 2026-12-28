@@ -1,0 +1,54 @@
+name: Create Release
+run-name: Create Release ${{ github.ref_name }}
+
+permissions:
+  contents: write
+
+on:
+  push:
+    # Include at least one digit of the version to ensure tags like "very important" are ruled out.
+    tags: ['v[0-9]*']
+
+jobs:
+  create-release:
+    runs-on: ubuntu-24.04
+    
+    steps:
+      
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+      
+      # https://github.com/KSPModdingLibs/KSPBuildTools/blob/main/.github/actions/setup-ckan/action.yml
+      - name: Download CKAN
+        run: |
+          wget -q ${{ vars.ckan_url }} -O /tmp/ckan.deb
+          sudo apt install --quiet libmono-system-componentmodel-composition4.0-cil
+          sudo apt install --quiet --no-install-recommends --no-install-suggests /tmp/ckan.deb
+      
+      - name: Configure CKAN
+        run: |
+          ckan instance fake --set-default KSP /tmp/ksp ${{ vars.ksp_ver }}
+          ckan compat add ${{ vars.ksp_ver }}
+          ckan update
+      
+      - name: Download Dependencies
+        run: ckan install --headless --no-recommends ${{ vars.ckan_deps }}
+      
+      - name: Download KSP Libraries
+        run: |
+          wget -q ${{ vars.ksp_libs_url }} -O /tmp/ksp.zip
+          unzip /tmp/ksp.zip -d /tmp/ksp
+      
+      - name: Build
+        run: dotnet build ${{ vars.csproj_path }} -p:KSPBT_ManagedPath=/tmp/ksp/KSP_x64_Data/Managed -p:KSPBT_GameRoot=/tmp/ksp -c Release
+      
+      - name: Pack Files
+        run: |
+          mkdir -vp "${{ vars.mod_name }}-${{ github.ref_name }}"
+          cp -vr GameData LICENSE.txt "${{ vars.mod_name }}-${{ github.ref_name }}"
+          zip -r "${{ vars.mod_name }}-${{ github.ref_name }}.zip" "${{ vars.mod_name }}-${{ github.ref_name }}"
+      
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" "${{ vars.mod_name }}-${{ github.ref_name }}.zip" --notes-from-tag --draft --target ${{ github.sha }}
