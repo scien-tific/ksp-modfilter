@@ -10,7 +10,7 @@ A part's mod is determined by the `GameData` directory the part config originate
 
 ## Installing
 
-Download one of the [releases](releases) and make sure all of its dependencies are also installed. Then simply extract the zip archive and put the contained `GameData` directory into your KSP installation. You can also try [building](#building-with-dotnet) the mod yourself.
+Download one of the [releases](https://github.com/scien-tific/ksp-modfilter/releases) and make sure all of its dependencies are also installed. Then simply extract the zip archive and put the contained `GameData` directory into your KSP installation. You can also try [building](#building-with-dotnet) the mod yourself.
 
 ## Configuring
 
