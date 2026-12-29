@@ -8,19 +8,9 @@ I went a little silly with KSP modding, and now I have hundreds of parts to keep
 
 A part's mod is determined by the `GameData` directory the part config originates from. For example, all the stock parts are under the "Squad" filter, since their configs are in `GameData/Squad`.
 
-## Building
+## Installing
 
-This mod depends on [Harmony](https://github.com/KSPModdingLibs/HarmonyKSP), so make sure it's installed before attempting to build. You also need to configure [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) with a path to the game installation to link to the game DLLs. There are [many ways](https://kspbuildtools.readthedocs.io/en/stable/msbuild/ksp-install.html) to do that, but the best would probably be to provide the `KSPBT_GameRoot` MSBuild property either from the command line or from a `.user` file. From the command line it's as simple as passing `-p:KSPBT_GameRoot=ROOT_PATH` to `dotnet build`. To set the property from a `.user` file, create a new file called `ModFilter.csproj.user` and place it in the `Source` directory. The contents of the file should look like this:
-
-```xml
-<Project>
-  <PropertyGroup>
-    <KSPBT_GameRoot>ROOT_PATH</KSPBT_GameRoot>
-  </PropertyGroup>
-</Project>
-```
-
-Replace `ROOT_PATH` with the full path to the KSP installation to link to and you're all set. Now just call `dotnet build -c Release`, or to build with the debug configuration, `dotnet build -c Debug`. KSPBuildTools will put the built DLL into the `GameData/ModFilter` folder, which already contains everything else the mod needs, so just copy the entire thing into your KSP installation and it should all work.
+Download one of the [releases](releases) and make sure all of its dependencies are also installed. Then simply extract the zip archive and put the contained `GameData` directory into your KSP installation. You can also try [building](#building-with-dotnet) the mod yourself.
 
 ## Configuring
 
@@ -42,6 +32,16 @@ MODFILTER_ICON {
   iconUrl = MyMod/Icons/modfilter-icon
 }
 ```
+
+## Building with `dotnet`
+
+Currently, the mod depends on [Harmony 2](https://github.com/KSPModdingLibs/HarmonyKSP), so make sure it's installed before attempting to build. You also need to configure [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) with a path to the game installation to link to the game DLLs. There are [many ways](https://kspbuildtools.readthedocs.io/en/stable/msbuild/ksp-install.html) to do that, but the best would probably be to provide the `KSPBT_GameRoot` MSBuild property either from the command line or from a `.user` file. If you pass it directly from the command line, you can build the mod with
+
+```bash
+dotnet build ModFilter.csproj -p:KSPBT_GameRoot=KSP_PATH -c Release
+```
+
+where `KSP_PATH` is the full path to your KSP installation. KSPBuildTools will put the built DLL into the `GameData/ModFilter` folder, which already contains everything else the mod needs, so just copy it into your KSP installation and it should all work.
 
 ## License
 
