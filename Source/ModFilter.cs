@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using KSP.UI.Screens;
 using RUI.Icons.Selectable;
 using UnityEngine;
@@ -25,8 +26,14 @@ namespace ModFilter {
 		private void Awake() {
 			Log("Instance created.");
 			
+			Stopwatch watch = new Stopwatch();
+			watch.Start();
+			
 			ApplyConfig();
 			ApplyCustomIcons();
+			
+			watch.Stop();
+			Log($"Configs applied in {watch.ElapsedMilliseconds} ms.");
 		}
 		
 		private void OnEnable() {
@@ -48,6 +55,9 @@ namespace ModFilter {
 				return;
 			}
 			
+			Stopwatch watch = new Stopwatch();
+			watch.Start();
+			
 			CreateFilter();
 			
 			foreach (AvailablePart part in PartLoader.LoadedPartsList) {
@@ -56,6 +66,9 @@ namespace ModFilter {
 				
 				CreateSubfilter(modName);
 			}
+			
+			watch.Stop();
+			Log($"Filters created in {watch.ElapsedMilliseconds} ms.");
 		}
 		
 		
@@ -69,11 +82,11 @@ namespace ModFilter {
 		}
 		
 		internal static void Log(string msg) {
-			Debug.Log($"[ModFilter] {msg}");
+			UnityEngine.Debug.Log($"[ModFilter] {msg}");
 		}
 		
 		internal static void Warn(string msg) {
-			Debug.LogWarning($"[ModFilter] {msg}");
+			UnityEngine.Debug.LogWarning($"[ModFilter] {msg}");
 		}
 		
 		
