@@ -28,7 +28,7 @@ namespace ModFilter.HarmonyPatches {
 			typeof(Callback<PartListTooltip>),
 			typeof(RenderTexture)
 		)]
-		internal static void Setup(PartListTooltip __instance, AvailablePart availablePart) {
+		private static void Setup(PartListTooltip __instance, AvailablePart availablePart) {
 			string modName = ModFilter.GetModName(availablePart);
 			string manufacturer = __instance.textManufacturer.text;
 			__instance.textManufacturer.text = $"{manufacturer} ({modName})";

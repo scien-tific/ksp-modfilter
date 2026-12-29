@@ -3,7 +3,7 @@
 	<PropertyGroup>
 		<!-- Targeting .NET Framework 4.8.1 for Unity compatibility. -->
 		<TargetFramework>net481</TargetFramework>
-		<Version>0.3.1</Version>
+		<Version>0.3.2</Version>
 	</PropertyGroup>
 	
 	<ItemGroup>
